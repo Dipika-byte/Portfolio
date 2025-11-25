@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dipika Mishra - Professional Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* Global Reset & Colors */
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#0f0a1d; color:#fff; overflow-x:hidden; }
+
+:root {
+    --gray: #808080;
+    --gray-light: #b0b0b0;
+    --blue: #4ea3ff;
+    --blue-light: #9ecbff;
+    --purple: #a24eff;
+    --bg-dark: #0f0a1d;
+    --glass-bg: rgba(255,255,255,0.05);
+    --border-glow: rgba(128,128,128,0.5);
+    --text-light: #ffffff;
+}
+
+/* Welcome heading */
+h2.welcome-text { 
+    font-size:32px; 
+    color:var(--blue); 
+    margin-top:20px; 
+    text-align:center; 
+    text-shadow: 0 0 10px var(--gray), 0 0 20px var(--blue);
+}
+
+/* Layout */
+.container { display:flex; }
+
+/* Navbar */
+nav {
+    width:200px;
+    background:rgba(17,20,32,0.6);
+    padding:30px 10px;
+    position:fixed;
+    height:100%;
+    border-right:1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+nav h2 { 
+    color: var(--blue);
+    text-align:center; 
+    margin-bottom:30px; 
+    font-size:20px; 
+    text-shadow: 0 0 10px var(--gray), 0 0 20px var(--blue); 
+    transition:0.3s; 
+    cursor:pointer;
+}
+nav h2:hover { 
+    color: var(--gray-light); 
+    transform:scale(1.05); 
+    text-shadow: 0 0 15px var(--gray-light), 0 0 25px var(--blue-light);
+}
+nav a { 
+    display:block; 
+    padding:15px 10px; 
+    margin:10px 0;
+    border-radius:5px; 
+    font-weight:bold; 
+    transition:0.3s; 
+    color:var(--text-light);
+    text-decoration: none;
+}
+nav a:hover { 
+    background: rgba(128,128,128,0.2); 
+    color: var(--gray-light); 
+    backdrop-filter: blur(4px);
+}
+
+/* Middle Content */
+.middle { flex:1; margin-left:220px; padding:40px; }
+section { min-height:550px; padding:50px 20px; margin-bottom:50px; }
+
+/* Section Titles */
+section h2 {
+    color: var(--blue); margin-bottom:20px; text-align:center; font-size:28px;
+    transition:0.3s; cursor:pointer; text-shadow: 0 0 10px var(--gray), 0 0 20px var(--blue);
+}
+section h2:hover { color: var(--gray-light); transform: scale(1.05); }
+
+/* Home Section */
+#home { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+#home .intro { max-width:600px; }
+#home h1 { font-size:36px; color: var(--blue); margin-bottom:20px; transition:0.3s; cursor:pointer; text-shadow:0 0 10px var(--blue),0 0 20px var(--gray);}
+#home h1:hover { color: var(--blue-light); transform:translateX(5px); }
+#home p { font-size:16px; line-height:1.6; transition:0.3s; cursor:pointer; }
+#home p:hover { color: var(--gray-light); transform:translateX(5px); }
+#home img { width:450px; height:450px; border-radius:70%; border:2px solid var(--gray); padding-left: 30px;}
+
+/* Glass Box Style */
+.glass-box, .project-box, .certification, .contact {
+    background: var(--glass);
+    border:1px solid var(--border-glow);
+    border-radius:15px;
+    padding:20px;
+    text-align: center;
+    transition:0.3s;
+    box-shadow: 0 0 15px var(--gray), 0 0 25px var(--blue);
+    cursor:pointer;
+}
+.glass-box:hover, .project-box:hover, .certification:hover, .contact:hover {
+    background: rgba(128,128,128,0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px var(--gray-light), 0 0 35px var(--blue-light);
+}
+
+/* About Section */
+#about p { font-size:18px; line-height:1.7; max-width:750px; margin:auto; text-align:center; transition:0.3s; cursor:pointer; }
+#about p:hover { color: var(--gray-light); transform:scale(1.02); }
+
+/* Projects Section */
+.projects-container { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+.project-box i { font-size:40px; margin-bottom:15px; color:var(--gray); transition:0.3s; }
+.project-box:hover i { color: var(--blue-light); }
+.project-box h3 { margin-bottom:10px; font-size:20px; transition:0.3s; }
+.project-box:hover h3 { color: var(--blue-light); }
+
+/* Go Top Button */
+#topBtn {
+    position:fixed; bottom:30px; right:30px;
+    padding:10px 15px; background: var(--gray); color:white;
+    border:none; border-radius:50px; cursor:pointer;
+    font-weight:bold; display:none; transition:0.3s;
+    box-shadow:0 0 20px var(--gray), 0 0 35px var(--blue);
+}
+#topBtn:hover { background: var(--blue); }
+
+/* Particles */
+.particle {
+    position:fixed;
+    width:8px; height:8px;
+    background: var(--gray);
+    border-radius:50%;
+    box-shadow: 0 0 15px var(--gray), 0 0 25px var(--blue);
+    pointer-events:none;
+    animation: floatUp 8s linear infinite;
+}
+@keyframes floatUp {
+    0% { transform:translateY(0) scale(1); opacity:1; }
+    100% { transform:translateY(-120vh) scale(0.3); opacity:0; }
+}
+
+/* Responsive */
+@media(max-width:900px){
+    #home { flex-direction:column; text-align:center; }
+    #home img { margin-top:20px; }
+}
+</style>
+</head>
+
+<body>
+<h2 class="welcome-text">-----› Welcome to my portfolio! ‹-----</h2>
+
+<div class="container">
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#certification">Certification</a>
+        <a href="#contact">Contact Us</a>
+    </nav>
+
+    <!-- Content --> 
+    <div class="middle">
+        <!-- HOME -->
+        <section id="home">
+            <div class="intro">
+                <h1>Hi, I'm Dipika Mishra</h1>
+                <p>Developer <br> Web & Full Stack <br> Python, Java, Linux, Networking.</p>
+            </div>
+            <img src="dip.jpg" alt="Profile Picture">
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="glass-box">
+                <p>I am Dipika Mishra, a developer passionate about building innovative web applications 
+                    and exploring emerging technologies.</p><br>
+                <p>Skilled in HTML, CSS, JavaScript, Java, Python, AI & ML, Linux, Networking, and Cybersecurity.</p><br>
+                <p>I strive for clean, efficient, and creative solutions.</p><br>
+                <p>I am a good multitasking person who can handle responsibilities efficiently.</p><br>
+                <p>Always ready to learn and explore new things.</p><br>
+                <p>I enjoy working on creative and technical tasks that help me grow.</p><br>
+                <p>Passionate about improving my skills every day.</p><br>
+                <p>I love taking on challenges and finding logical solutions.</p>
+            </div>
+        </section>
+        <!-- PROJECTS -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="projects-container">
+                <div class="project-box">
+                    <i class="fas fa-mouse-pointer"></i>
+                    <h3>Virtual Mouse</h3>
+                    <p>Hand gesture-controlled virtual mouse using Python & OpenCV.</p>
+                </div>
+                <div class="project-box">
+                    <i class="fas fa-plane-departure"></i>
+                    <h3>Tour & Travel</h3>
+                    <p>Web-based travel booking system built with HTML, CSS, JS.</p>
+                </div>
+                <div class="project-box">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h3>Weather Prediction</h3>
+                    <p>Weather forecast using API + JavaScript.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATION -->
+        <section id="certification">
+            <h2>Certification</h2>
+            <div class="certification">
+                <p>From Arcane Programming Infotech pvt.Ltd for 45 days training.</p><br>
+                <p>From Arcane Programming Infotech pvt.Ltd for internship. </p><br>
+                <p>From Techpile Technology pvt.Ltd for ML & AL webinar.</p><br>
+                <p>And several certificates in quiz competition.</p>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <div class="contact">
+                <p>Email: dipika654m@gmail.com</p><br>
+                <p>GitHub: github.com/dipika-byte</p><br>
+                <p>LinkedIn: linkedin.com/in/dipika-mishra05</p>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Go Top Button -->
+<button onclick="topFunction()" id="topBtn">Top</button>
+
+<!-- Particles -->
+<script>
+for(let i=0;i<50;i++){
+    let particle = document.createElement('div');
+    particle.classList.add('particle');
+    particle.style.left = Math.random()*window.innerWidth+'px';
+    particle.style.top = Math.random()*window.innerHeight+'px';
+    particle.style.animationDuration = 5+Math.random()*10+'s';
+    document.body.appendChild(particle);
+}
+
+window.onscroll = function() {scrollFunction()};
+function scrollFunction() {
+    const topBtn = document.getElementById("topBtn");
+    if (document.documentElement.scrollTop > 300) { topBtn.style.display = "block"; }
+    else { topBtn.style.display = "none"; }
+}
+function topFunction() {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+}
+</script>
+</body>
+</html>
